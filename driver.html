@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Driver details</title>
+  <link rel="stylesheet" href="driver.css">
+</head>
+<body>
+  <div class="card">
+    <div class="stripe" id="stripe"></div>
+
+    <p class="label">Driver</p>
+    <h1 id="shortName">Loading...</h1>
+    <p class="message" id="message"></p>
+
+    <div class="row"><span class="label">Full name</span><span id="fullName">-</span></div>
+    <div class="row"><span class="label">Nationality</span><span id="nationality">-</span></div>
+    <div class="row"><span class="label">Team</span><span id="team">-</span></div>
+    <div class="row"><span class="label">Points this season</span><span id="seasonPoints">-</span></div>
+    <div class="row"><span class="label">Total points (all time)</span><span id="careerPoints">-</span></div>
+
+    <a href="index.html">&larr; Back to chart</a>
+  </div>
+
+  <!-- se un file (js o css) non viene trovato, lo scrivo nella pagina -->
+  <script>
+    window.addEventListener("error", function (e) {
+      var msg = document.getElementById("message");
+      if (!msg) return;
+      if (e.target && (e.target.src || e.target.href)) {
+        msg.textContent = "File not found: " + (e.target.src || e.target.href);
+      } else {
+        msg.textContent = "Script problem: " + e.message;
+      }
+    }, true);
+  </script>
+
+  <script>
+    setTimeout(function () {
+      var title = document.getElementById("shortName");
+      var msg = document.getElementById("message");
+      if (title && title.textContent === "Loading...") {
+        msg.textContent = "driver.js did not start (is p5 loaded?). Press F12 and check the Console.";
+      }
+    }, 4000);
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/p5@2.2.0/lib/p5.min.js"></script>
+  <script src="driver.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+/* stesso aspetto del grafico in sketch.js: sfondo scuro, testo bianco, bordo del colore del team */
+
+:root {
+  --team: #888888; /* viene cambiato da driver.js con il colore del team */
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #100000;
+  color: #ffffff;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* come il tooltip del grafico: riquadro nero con bordo del colore del team */
+.card {
+  position: relative;
+  box-sizing: border-box;
+  width: min(480px, 92vw);
+  padding: 28px 32px 26px 44px;
+  background: rgba(0, 0, 0, 0.9);
+  border: 2px solid var(--team);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+/* barra a sinistra: colore del team, come le barre del grafico */
+.stripe {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 14px;
+  background: var(--team);
+}
+
+h1 {
+  margin: 4px 0 8px;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.label {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: rgb(200, 200, 200);
+}
+
+.message {
+  min-height: 18px;
+  margin: 0 0 14px;
+  font-size: 14px;
+  color: #ff8a8a;
+}
+
+/* righe come le linee della griglia del grafico */
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.row span:last-child {
+  text-align: right;
+  font-size: 14px;
+  font-weight: bold;
+  color: rgb(230, 230, 230);
+}
+
+a {
+  display: inline-block;
+  margin-top: 22px;
+  font-size: 14px;
+  color: rgb(200, 200, 200);
+  text-decoration: none;
+}
+
+a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
