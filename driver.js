@@ -23,11 +23,11 @@ function cell(numRiga, colonna) {
     let value = myTable.getString(numRiga, colonna);
     return value === null || value === undefined ? "" : String(value).trim(); 
   } catch (err) {
-    return ""; // se l lettura fallisce, restituisce "" invece di un crash, quindi cell() darà sempre un testo
+    return ""; // se l lettura fallisce, restituisce "" invece di un crash, cell() darà sempre un testo
   }
 }
 
-// 5279.5 -> "5,279.5" ovvero formattazione dei numeri
+// formattazione dei numeri
 function formatNumber(value) {
   let n = Number(value); //converte il testo a un numero
   if (value === "" || isNaN(n)) return "not available"; //se è vuoto o non un numero reale (isNaN = "is Not a Number"), mostrerà "not available"
@@ -91,7 +91,7 @@ async function setup() { //sempre l'async, ricordatelo!
     break;
   }
 
-  if (!found) {
+  if (!found) { //nel caso che non si trova il pilota, restituisce questo.
     select("#message").html("This driver was not found in assets/data.csv.");
   }
 }
