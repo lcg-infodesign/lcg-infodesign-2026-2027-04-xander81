@@ -18,17 +18,17 @@ const teamColors = {
   "Alpine": "#FF87BC"
 };
 
-const margin = { left: 70, right: 230, top: 60, bottom: 60 };
+const margin = { left: 70, right: 230, top: 60, bottom: 60 }; //gestisce i margini
 const MIN_ZERO_BAR = 10; // altezza in pixel della barra per chi ha 0 punti
 
-async function setup() {
+async function setup() { //fa si che tutto sia caricato prima di creare la visualizzazione per l'utente
   createCanvas(windowWidth, windowHeight);
 
-  // carico i dati (in p5 v2 loadTable restituisce una Promise)
+  // carica i dati (in p5 v2 loadTable restituisce una Promise) ps. i codici tra v2 e v1 mi confondono ancora
   myTable = await loadTable("assets/data.csv", ",", "header");
-  console.log("righe caricate:", myTable.getRowCount());
-
-  for (let numRiga = 0; numRiga < myTable.getRowCount(); numRiga++) {
+  //console.log("righe caricate:", myTable.getRowCount());
+ 
+  for (let numRiga = 0; numRiga < myTable.getRowCount(); numRiga++) {  // loop che si ripete affinchè tutti i piloti siano caricati come liste JS invece di utilizzare sempre myTable
     let d = {
       driver: myTable.getString(numRiga, "Driver"),
       team: myTable.getString(numRiga, "Team"),
@@ -46,7 +46,7 @@ function colorFor(team) {
 function draw() {
   background("#100000");
 
-  // se i dati non sono ancora pronti, non disegno nulla
+  // se i dati non sono ancora pronti, non viene disegnato nulla
   if (drivers.length === 0) return;
 
   let chartW = width - margin.left - margin.right;
@@ -78,21 +78,21 @@ function draw() {
   }
 
   // barre
-  let slot = chartW / drivers.length;
-  let barW = slot * 0.75;
+  let slot = chartW / drivers.length; //lo spazio per ogni pilota
+  let barW = slot * 0.75; //barra utilizza solamente 75%, il ressto sarà la distanza tra le barre
   let hovered = null;
 
   for (let i = 0; i < drivers.length; i++) {
-    let d = drivers[i];
-    let x = margin.left + i * slot + (slot - barW) / 2;
-    let h = map(d.points, 0, axisMax, 0, chartH);
+    let d = drivers[i]; //pilota corrente
+    let x = margin.left + i * slot + (slot - barW) / 2; //posizione della barra dalla sinistra 
+    let h = map(d.points, 0, axisMax, 0, chartH); //altezza barre in base ai punti
 
-    // i piloti con 0 punti hanno una barra minima: restano visibili e cliccabili
+    // i piloti con 0 punti hanno una barra minima.
     if (d.points === 0) h = MIN_ZERO_BAR;
     let y = baseY - h;
 
     let sopra = mouseX > x && mouseX < x + barW && mouseY > y && mouseY < baseY;
-    if (sopra) hovered = d;
+    if (sopra) hovered = d; // fa si che il sistema ricordi su chi c'è l'hover
 
     noStroke();
     fill(colorFor(d.team));
@@ -114,9 +114,9 @@ function draw() {
 
   drawLegend(chartW);
 
-  // salvo il pilota sotto il mouse e cambio il cursore (manina sulle barre)
+  //il cursore cambia 
   hoveredDriver = hovered;
-  cursor(hovered ? HAND : ARROW);
+  cursor(hovered ? HAND : ARROW); // nota x self: "a ? b : c" significa: “if a, then b, otherwise c”. 
 
   // tooltip per ultimo, così sta sopra a tutto
   if (hovered) drawTooltip(hovered);
@@ -137,25 +137,25 @@ function drawLegend(chartW) {
   for (let t of teams) {
     noStroke();
     fill(colorFor(t));
-    rect(lx, ly, 18, 18, 3);
+    rect(lx, ly, 18, 18, 3); //piccolo rettangolo colorato
     fill(230);
-    textAlign(LEFT, CENTER);
-    text(t, lx + 28, ly + 9);
-    ly += 30;
+    textAlign(LEFT, CENTER); 
+    text(t, lx + 28, ly + 9); // nome squadra accanto
+    ly += 30; // prossimo row è 30px più basso
   }
 }
 
 function drawTooltip(d) {
   let line1 = d.driver;
-  let line2 = d.team + " - " + d.points + " pts (click for details)";
+  let line2 = d.team + " - " + d.points + " pts (click for details)"; // due linee di testo e "+" unisce le due stringhe insieme
 
   textSize(14);
   let w = max(textWidth(line1), textWidth(line2)) + 24;
   let h = 50;
-  let tx = mouseX + 16;
-  let ty = mouseY - h - 8;
-  if (tx + w > width) tx = mouseX - w - 16;
-  if (ty < 5) ty = mouseY + 16;
+  let tx = mouseX + 16; //a sinistra del mouse
+  let ty = mouseY - h - 8; //sopra il mouse
+  if (tx + w > width) tx = mouseX - w - 16; // se troppo a sinistra, mettere a destra
+  if (ty < 5) ty = mouseY + 16; //se troppo alto, mettere sotto
 
   fill(0, 230);
   stroke(colorFor(d.team));
@@ -166,13 +166,13 @@ function drawTooltip(d) {
   fill(255);
   textAlign(LEFT, CENTER);
   textStyle(BOLD);
-  text(line1, tx + 12, ty + 16);
+  text(line1, tx + 12, ty + 16); //nome del pilota in bold
   textStyle(NORMAL);
   fill(210);
-  text(line2, tx + 12, ty + 35);
+  text(line2, tx + 12, ty + 35); //nome della squadra
 }
 
-// click su una barra: apro la pagina del pilota
+// apertura di una barra dopo il click
 function mousePressed() {
   if (hoveredDriver) {
     window.location.href = "driver.html?driver=" + encodeURIComponent(hoveredDriver.driver);

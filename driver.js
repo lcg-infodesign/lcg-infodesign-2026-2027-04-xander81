@@ -16,53 +16,54 @@ const teamColors = {
   "Alpine": "#FF87BC"
 };
 
-// legge una cella; se la colonna non esiste o è vuota restituisce ""
+// legge una cella; se la colonna non esiste o è vuota restituisce "" 
+// altrimenti lo trasforma in codice e .trim() rimuove spazi extra all'inizio e alla fine
 function cell(numRiga, colonna) {
   try {
     let value = myTable.getString(numRiga, colonna);
-    return value === null || value === undefined ? "" : String(value).trim();
+    return value === null || value === undefined ? "" : String(value).trim(); 
   } catch (err) {
-    return "";
+    return ""; // se l lettura fallisce, restituisce "" invece di un crash, quindi cell() darà sempre un testo
   }
 }
 
-// 5279.5 -> "5,279.5"
+// 5279.5 -> "5,279.5" ovvero formattazione dei numeri
 function formatNumber(value) {
-  let n = Number(value);
-  if (value === "" || isNaN(n)) return "not available";
-  return n.toLocaleString("en-US");
+  let n = Number(value); //converte il testo a un numero
+  if (value === "" || isNaN(n)) return "not available"; //se è vuoto o non un numero reale (isNaN = "is Not a Number"), mostrerà "not available"
+  return n.toLocaleString("en-US"); 
 }
 
 function textOrNA(value) {
-  return value !== "" ? value : "not available";
+  return value !== "" ? value : "not available"; //se il testo non è vuoto, restituisce un risultato, altrimenti "not available" vedi line 119 sketch.js
 }
 
-async function setup() {
+async function setup() { //sempre l'async, ricordatelo!
   noCanvas();
 
   // nome del pilota dall'indirizzo della pagina
-  let params = new URLSearchParams(window.location.search);
-  let driverName = params.get("driver");
+  let params = new URLSearchParams(window.location.search); //aiuta alla lettura dell'URL 
+  let driverName = params.get("driver"); //restituisce un pilota, un valore dato da mousePressed()
 
   if (!driverName) {
-    select("#shortName").html("No driver selected");
+    select("#shortName").html("No driver selected"); //se non c'è un nome nell'URL, trova l'elemento HTML con id="shortName"
     select("#message").html("Go back to the chart and click a bar.");
-    return;
+    return; //mostra il nome come titolo nel card ma anche sul tab del browser
   }
 
   select("#shortName").html(driverName);
   document.title = driverName + " - F1 driver details";
 
   select("#message").html("Loading data...");
-  console.log("driver.js: setup avviato per", driverName);
+  console.log("driver.js: setup avviato per", driverName); //mostra "Loading data..." mentre si aspetta e stampa linee debug sulla console
 
   try {
-    // in p5 v2 loadTable restituisce una Promise: serve await
+    // in p5 v2 loadTable restituisce una Promise: serve await -- ficcatelo in testa!
     // se non risponde entro 5 secondi mostro un errore invece di restare bloccato
     let timeout = new Promise(function (resolve, reject) {
       setTimeout(function () { reject(new Error("no answer after 5 seconds")); }, 5000);
     });
-    myTable = await Promise.race([loadTable("assets/data.csv", ",", "header"), timeout]);
+    myTable = await Promise.race([loadTable("assets/data.csv", ",", "header"), timeout]); // fa si che ci sia una gara tra il file e il timer, se vince il file, carica, se vince il timer, errore.
     console.log("driver.js: righe caricate:", myTable.getRowCount());
   } catch (err) {
     console.error(err);
