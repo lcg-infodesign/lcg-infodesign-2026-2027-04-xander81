@@ -60,9 +60,12 @@ function draw() {
   // titolo
   noStroke();
   fill(255);
+  textFont("Inter");
+  textStyle(BOLD);
   textSize(22);
   textAlign(LEFT, CENTER);
-  text("F1 Driver Standings", margin.left, 30);
+  text("2025 F1 Driver Standings", margin.left, 30);
+  textStyle(NORMAL); 
 
   // griglia e valori asse y
   textSize(12);
